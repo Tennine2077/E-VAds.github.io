@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-VAds: An E-commerce Short Videos Understanding Benchmark for MLLMs</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ============================================
+         Navigation
+         ============================================ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <i class="fas fa-film"></i> E-VAds
+            </a>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="nav-links" id="navLinks">
+                <a href="#overview">Overview</a>
+                <a href="#density">Density</a>
+                <a href="#tasks">Tasks</a>
+                <a href="#dataset">Dataset</a>
+                <a href="#model">E-VAds-R1</a>
+                <a href="#results">Results</a>
+                <a href="#resources">Resources</a>
+                <a href="https://arxiv.org/abs/2602.08355" target="_blank" class="nav-external">
+                    <i class="fas fa-file-pdf"></i> Paper
+                </a>
+                <a href="https://github.com/TaobaoTmall-AlgorithmProducts/E-VAds_Benchmark" target="_blank" class="nav-external">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         Hero Section
+         ============================================ -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="badge-container">
+                <span class="badge badge-primary">🎯 Commerce Focused</span>
+                <span class="badge badge-secondary">🤖 Multi-Agent QA</span>
+                <span class="badge badge-accent">📈 +109.2% Gain</span>
+                <span class="badge badge-success">🧪 19,785 QAs</span>
+            </div>
+            <div class="icml-notice">🏆 ICML 2026</div>
+            <h1 class="title">
+                <span class="highlight">E-VAds:</span> An E-commerce Short Videos<br>Understanding Benchmark for MLLMs
+            </h1>
+            <p class="subtitle">
+                The first large-scale benchmark specifically designed for evaluating Multimodal Large Language Models (MLLMs) on conversion-oriented e-commerce short video understanding. <strong>3,961 videos</strong> &middot; <strong>19,785 Q&amp;A pairs</strong> &middot; <strong>5 tasks</strong> &middot; <strong>2 dimensions</strong>
+            </p>
+
+            <div class="authors">
+                <span class="author">Xianjie Liu</span><span class="separator">&middot;</span>
+                <span class="author">Yiman Hu</span><span class="separator">&middot;</span>
+                <span class="author">Liang Wu</span><span class="separator">&middot;</span>
+                <span class="author">Ping Hu</span><span class="separator">&middot;</span>
+                <span class="author">Yixiong Zou</span><span class="separator">&middot;</span>
+                <span class="author">Jian Xu</span><span class="separator">&middot;</span>
+                <span class="author">Bo Zheng</span>
+            </div>
+            <div class="authors" style="margin-top: -16px; font-size: 0.9rem; opacity: 0.8;">
+                Taobao &amp; Tmall Algorithm Products &middot; Alibaba Group
+            </div>
+
+            <div class="hero-links">
+                <a href="https://arxiv.org/abs/2602.08355" target="_blank" class="hero-btn hero-btn-primary">
+                    <i class="fas fa-file-pdf"></i> View Paper
+                </a>
+                <a href="https://github.com/TaobaoTmall-AlgorithmProducts/E-VAds_Benchmark" target="_blank" class="hero-btn hero-btn-secondary">
+                    <i class="fab fa-github"></i> GitHub Repo
+                </a>
+                <a href="https://huggingface.co/datasets/TaobaoTmall-AlgorithmProducts/E-VAds_Benchmark" target="_blank" class="hero-btn hero-btn-secondary">
+                    <i class="fas fa-database"></i> HuggingFace Dataset
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+         Overview Section
+         ============================================ -->
+    <section id="overview">
+        <div class="section-container">
+            <h2 class="section-title"><i class="fas fa-compass"></i> Overview</h2>
+            <div class="section-divider"></div>
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-number">3,961</div>
+                    <div class="stat-label">High-Quality Videos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">19,785</div>
+                    <div class="stat-label">Open-Ended Q&amp;A Pairs</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Distinct Tasks</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">109.2%</div>
+                    <div class="stat-label">E-VAds-R1 Performance Gain</div>
+                </div>
+            </div>
+
+            <p style="font-size:1.05rem; color:var(--text-secondary); line-height:1.8; margin-bottom:24px;">
+                E-commerce short videos represent a high-revenue segment of the online video industry characterized by a goal-driven format and dense multi-modal signals. Current models often struggle with these videos because existing benchmarks focus primarily on general-purpose tasks and neglect the reasoning of commercial intent.
+            </p>
+            <p style="font-size:1.05rem; color:var(--text-secondary); line-height:1.8; margin-bottom:24px;">
+                To address this gap, we introduce <strong>E-commerce Video Ads Benchmark (E-VAds)</strong>, the first benchmark specifically designed for e-commerce short video understanding. We curated <strong>3,961 high-quality videos</strong> from Taobao covering a wide range of product categories and used a <strong>multi-agent system</strong> to generate <strong>19,785 open-ended Q&amp;A pairs</strong>. These questions are organized into two primary dimensions &mdash; <strong>Perception</strong> and <strong>Cognition &amp; Reasoning</strong> &mdash; comprising five distinct tasks.
+            </p>
+            <p style="font-size:1.05rem; color:var(--text-secondary); line-height:1.8;">
+                We further develop <strong>E-VAds-R1</strong>, an RL-based reasoning model featuring a multi-grained reward design called <strong>MG-GRPO</strong>. This strategy provides smooth guidance for early exploration while creating a non-linear incentive for expert-level precision. Experimental results demonstrate that E-VAds-R1 achieves a <strong>109.2% performance gain</strong> in commercial intent reasoning with only a few hundred training samples.
+            </p>
+
+            <!-- Overview Figure -->
+            <div class="figure-container">
+                <img src="images/overview.png" alt="E-VAds Benchmark Overview">
+                <div class="figure-caption">
+                    <strong>Figure 1:</strong> Overview of the E-VAds benchmark, showing the two evaluation dimensions (Perception and Cognition &amp; Reasoning) with five tasks, and examples of video frames with ASR/OCR annotations.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         Multi-modal Density Section
+         ============================================ -->
+    <section id="density" class="section-alt">
+        <div class="section-container">
+            <h2 class="section-title"><i class="fas fa-chart-bar"></i> Multi-modal Information Density</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">
+                E-commerce short videos exhibit substantially higher density across visual, audio, and textual modalities compared to mainstream datasets, establishing a more challenging frontier for video understanding.
+            </p>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon red"><i class="fas fa-eye"></i></div>
+                    <h3>Visual Dynamic Density (V<sub>den</sub>)</h3>
+                    <p>Captures the intensity of visual changes induced by fast editing. Uses DINOv3-Base frame features with temporal neighborhood similarity. E-VAds achieves <strong>V<sub>den</sub> = 60.44</strong>, far exceeding general benchmarks.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon blue"><i class="fas fa-microphone"></i></div>
+                    <h3>Audio/ASR Density (A<sub>den</sub>)</h3>
+                    <p>Quantifies spoken content per unit time using ASR word counts. E-VAds reaches <strong>A<sub>den</sub> = 5.08</strong>, which is <strong>4.2&times;</strong> that of general video benchmarks like VideoMME.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon orange"><i class="fas fa-subscript"></i></div>
+                    <h3>OCR Text Density (O<sub>den</sub>)</h3>
+                    <p>Measures on-screen text density via OCR character extraction per second. E-VAds achieves <strong>O<sub>den</sub> = 18.66</strong>, which is <strong>5.6&times;</strong> that of VideoMME, due to frequent overlays of captions and price tags.</p>
+                </div>
+            </div>
+
+            <div class="figure-container">
+                <img src="images/distribution.png" alt="Multi-modal Information Density Distribution">
+                <div class="figure-caption">
+                    <strong>Figure 2:</strong> Detailed distributions of multi-modal information density metrics (V<sub>den</sub>, A<sub>den</sub>, and O<sub>den</sub>) across datasets. E-VAds shows substantially higher density across all three modalities.
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <p><strong>Key Insight:</strong> E-commerce content exhibits <strong>significantly higher</strong> visual dynamics, denser audio, and more on-screen text than general narrative videos. These measures indicate that e-commerce ads require models to track rapid visual changes while grounding dense speech and text overlays in visual evidence within short time windows.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         Tasks Section
+         ============================================ -->
+    <section id="tasks">
+        <div class="section-container">
+            <h2 class="section-title"><i class="fas fa-tasks"></i> Task Taxonomy</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">
+                E-VAds evaluates models across <strong>two primary dimensions</strong> &mdash; Perception and Cognition &amp; Reasoning &mdash; comprising <strong>five distinct tasks</strong> that scale from basic perception to complex commercial reasoning.
+            </p>
+
+            <div class="task-table-wrapper">
+                <table class="task-table">
+                    <thead>
+                        <tr>
+                            <th>Dimension</th>
+                            <th>Task</th>
+                            <th>Description</th>
+                            <th>Focus</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="task-dimension perception">🧐 Perception</span></td>
+                            <td><strong>BP</strong><br><small>Basic Perception</small></td>
+                            <td>Identify product attributes, visual entities and salient features</td>
+                            <td>Color, shape, material, price tag, brand name</td>
+                        </tr>
+                        <tr>
+                            <td><span class="task-dimension perception">🧐 Perception</span></td>
+                            <td><strong>CM</strong><br><small>Cross-modal Detection</small></td>
+                            <td>Judge consistency between ASR, OCR and visual cues</td>
+                            <td>Multimodal alignment under noise and rapid changes</td>
+                        </tr>
+                        <tr>
+                            <td><span class="task-dimension cognition">🧠 Cognition &amp; Reasoning</span></td>
+                            <td><strong>CR</strong><br><small>Commercial Reasoning</small></td>
+                            <td>Integrate multimodal cues for commercial intent reasoning</td>
+                            <td>Persuasion strategy, purchase motivation, consumer psychology</td>
+                        </tr>
+                        <tr>
+                            <td><span class="task-dimension cognition">🧠 Cognition &amp; Reasoning</span></td>
+                            <td><strong>PE</strong><br><small>Persuasiveness Eval.</small></td>
+                            <td>Evaluate the effectiveness and persuasiveness of ads</td>
+                            <td>Ad effectiveness, audience response, conversion potential</td>
+                        </tr>
+                        <tr>
+                            <td><span class="task-dimension cognition">🧠 Cognition &amp; Reasoning</span></td>
+                            <td><strong>RC</strong><br><small>Regulatory Compliance</small></td>
+                            <td>Identify potential violations of advertising regulations</td>
+                            <td>Prohibited language, compliance risks, factual claims</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="figure-grid" style="margin-top:32px;">
+                <div class="figure-container">
+                    <img src="images/task_1.png" alt="Task Example 1">
+                    <div class="figure-caption"><strong>Perception Task Examples:</strong> Basic Perception (BP) and Cross-modal Detection (CM).</div>
+                </div>
+                <div class="figure-container">
+                    <img src="images/task_2.png" alt="Task Example 2">
+                    <div class="figure-caption"><strong>Reasoning Task Examples:</strong> Commercial Reasoning (CR) and Persuasiveness Evaluation (PE).</div>
+                </div>
+                <div class="figure-container">
+                    <img src="images/task_3.png" alt="Task Example 3">
+                    <div class="figure-caption"><strong>Compliance Task Example:</strong> Regulatory Compliance (RC).</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         Dataset Construction Section
+         ============================================ -->
+    <section id="dataset" class="section-alt">
+        <div class="section-container">
+            <h2 class="section-title"><i class="fas fa-database"></i> Dataset Construction</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">
+                A fully automated annotation pipeline incorporating expert-level marketing insights to transform raw video data into high-quality structured evaluation pairs.
+            </p>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon green"><i class="fas fa-filter"></i></div>
+                    <h3>Data Collection &amp; Filtering</h3>
+                    <p>Starting from billions of Taobao e-commerce videos, an automated filtering pipeline removes low-quality, overly short, or non-commercial content, yielding ~30,000 high-quality promotional videos across diverse product categories.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon blue"><i class="fas fa-balance-scale"></i></div>
+                    <h3>Dynamic Sampling</h3>
+                    <p>A sigmoid-based dynamic sampling algorithm preserves minority categories with higher sampling ratios while suppressing majority categories non-linearly, achieving balanced category distribution and improved annotation efficiency.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon purple"><i class="fas fa-project-diagram"></i></div>
+                    <h3>Multi-Agent Annotation</h3>
+                    <p>Five role-specialized agents (Consumer, Expert, Skeptic, Pragmatist, Creative Director) generate diverse Q&amp;A pairs covering multiple perspectives, followed by rigorous manual verification to ensure quality.</p>
+                </div>
+            </div>
+
+            <div class="figure-container">
+                <img src="images/pipeline.png" alt="Dataset Construction Pipeline">
+                <div class="figure-caption">
+                    <strong>Figure 3:</strong> Dataset Construction Pipeline. Raw videos undergo filtering, dynamic sampling, multi-modal signal extraction, multi-agent Q&amp;A generation, and manual quality control.
+                </div>
+            </div>
+
+            <div class="figure-container">
+                <img src="images/domain.png" alt="Category Distribution">
+                <div class="figure-caption">
+                    <strong>Figure 4:</strong> Category distribution after dynamic sampling. The sampling algorithm ensures broader category coverage compared to uniform sampling, preserving minority categories while maintaining overall balance.
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <p><strong>Key Numbers:</strong> The final benchmark contains <strong>19,785 open-ended Q&amp;A pairs</strong> across <strong>3,961 videos</strong>, split into E-VAds-TEST (3,389 videos, 16,925 QA), E-VAds-Train-SFT (376 videos, 1,880 QA), and E-VAds-Train-RL (196 videos, 980 QA).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         E-VAds-R1 Model Section
+         ============================================ -->
+    <section id="model">
+        <div class="section-container">
+            <h2 class="section-title"><i class="fas fa-robot"></i> E-VAds-R1 Model</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">
+                A reinforcement learning-based reasoning model with multi-grained reward design (MG-GRPO) for commercial intent reasoning in e-commerce short videos.
+            </p>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon red"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Two-Stage Training</h3>
+                    <p><strong>SFT Stage:</strong> Supervised fine-tuning on 376 videos (1,880 QA) for task instruction and format alignment.<br>
+                    <strong>RL Stage:</strong> Reinforcement learning on 196 videos (980 QA) for reasoning enhancement and policy exploration.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon teal"><i class="fas fa-cube"></i></div>
+                    <h3>MG-GRPO</h3>
+                    <p>Multi-Grained Group Relative Policy Optimization with a three-component reward: reasoning path quality (x<sub>t</sub>), terminal answer correctness (x<sub>a</sub>), and format constraint (R<sub>fmt</sub>).</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon orange"><i class="fas fa-gavel"></i></div>
+                    <h3>LLM-as-a-Judge</h3>
+                    <p>A frozen LLM (Qwen3-Coder-Plus) scores each generated trace against expert-annotated ground truth, outputting a five-level score x &isin; {0, 0.25, 0.5, 0.75, 1}.</p>
+                </div>
+            </div>
+
+            <div class="figure-container">
+                <img src="images/training.png" alt="E-VAds-R1 Training Framework">
+                <div class="figure-caption">
+                    <strong>Figure 5:</strong> E-VAds-R1 Training Framework. Given a video and question, the policy outputs &lt;think&gt; and &lt;answer&gt; tags. A frozen LLM-as-a-judge provides scalar rewards to optimize the policy via MG-GRPO.
+                </div>
+            </div>
+
+            <div class="figure-container">
+                <img src="images/system.png" alt="Multi-Agent Annotation System">
+                <div class="figure-caption">
+                    <strong>Figure 6:</strong> Multi-agent annotation system with five specialized agents generating Q&amp;A pairs, followed by human verification and quality control.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         Experiments & Results Section
+         ============================================ -->
+    <section id="results" class="section-alt">
+        <div class="section-container">
+            <h2 class="section-title"><i class="fas fa-flask"></i> Experiments &amp; Results</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">
+                We comprehensively evaluate model performance on E-VAds using three strictness metrics: <strong>S</strong> (Strict), <strong>R2</strong> (Relaxed-2), and <strong>R5</strong> (Relaxed-5), with Qwen3-Coder-Plus as the judge.
+            </p>
+
+            <h3 style="font-size:1.3rem; font-weight:700; margin-bottom:16px;">Main Results (S &amp; R5 Scores)</h3>
+            <div class="results-table-wrapper">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Params</th>
+                            <th>BP (S)</th>
+                            <th>CM (S)</th>
+                            <th>CR (S)</th>
+                            <th>PE (S)</th>
+                            <th>RC (S)</th>
+                            <th>ALL (S)</th>
+                            <th>BP (R5)</th>
+                            <th>CM (R5)</th>
+                            <th>CR (R5)</th>
+                            <th>PE (R5)</th>
+                            <th>RC (R5)</th>
+                            <th>ALL (R5)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="14" class="model-category">Closed-source Models</td></tr>
+                        <tr>
+                            <td>GPT 5.2</td>
+                            <td>&mdash;</td>
+                            <td>.613</td><td>.205</td><td>.074</td><td>.105</td><td>.278</td>
+                            <td>.255</td>
+                            <td>.842</td><td>.671</td><td>.786</td><td>.746</td><td>.477</td>
+                            <td>.704</td>
+                        </tr>
+                        <tr>
+                            <td>Gemini3-Flash</td>
+                            <td>&mdash;</td>
+                            <td>.763</td><td><strong>.391</strong></td><td>.179</td><td>.193</td><td>.222</td>
+                            <td><strong>.350</strong></td>
+                            <td>.888</td><td><strong>.730</strong></td><td>.776</td><td>.776</td><td>.634</td>
+                            <td><strong>.761</strong></td>
+                        </tr>
+                        <tr><td colspan="14" class="model-category">Open-source Models (8B)</td></tr>
+                        <tr>
+                            <td>Qwen3-VL-Instruct</td>
+                            <td>8B</td>
+                            <td>.600</td><td>.133</td><td>.006</td><td>.010</td><td>.017</td>
+                            <td>.153</td>
+                            <td>.828</td><td>.512</td><td>.623</td><td>.644</td><td>.511</td>
+                            <td>.623</td>
+                        </tr>
+                        <tr>
+                            <td>Qwen3-VL-Thinking</td>
+                            <td>8B</td>
+                            <td>.605</td><td>.172</td><td>.051</td><td>.051</td><td>.051</td>
+                            <td>.186</td>
+                            <td>.810</td><td>.523</td><td>.738</td><td>.717</td><td>.514</td>
+                            <td>.660</td>
+                        </tr>
+                        <tr>
+                            <td>InternVL3</td>
+                            <td>8B</td>
+                            <td>.306</td><td>.004</td><td>.000</td><td>.000</td><td>.002</td>
+                            <td>.062</td>
+                            <td>.703</td><td>.386</td><td>.532</td><td>.556</td><td>.460</td>
+                            <td>.527</td>
+                        </tr>
+                        <tr>
+                            <td>VideoLlama3</td>
+                            <td>7B</td>
+                            <td>.531</td><td>.102</td><td>.000</td><td>.000</td><td>.000</td>
+                            <td>.127</td>
+                            <td>.805</td><td>.475</td><td>.547</td><td>.564</td><td>.473</td>
+                            <td>.573</td>
+                        </tr>
+                        <tr><td colspan="14" class="model-category">Open-source Models (32B)</td></tr>
+                        <tr>
+                            <td>Qwen2.5-VL-Instruct</td>
+                            <td>32B</td>
+                            <td>.550</td><td>.150</td><td>.001</td><td>.003</td><td>.003</td>
+                            <td>.142</td>
+                            <td>.799</td><td>.523</td><td>.695</td><td>.680</td><td>.478</td>
+                            <td>.635</td>
+                        </tr>
+                        <tr>
+                            <td>Qwen3-Omni-Instruct</td>
+                            <td>30B</td>
+                            <td>.693</td><td>.227</td><td>.034</td><td>.032</td><td>.037</td>
+                            <td>.205</td>
+                            <td>.864</td><td>.596</td><td>.701</td><td>.692</td><td>.512</td>
+                            <td>.673</td>
+                        </tr>
+                        <tr><td colspan="14" class="model-category">Our Model</td></tr>
+                        <tr class="highlight-row">
+                            <td><strong>E-VAds-R1 (Qwen3-VL)</strong></td>
+                            <td><strong>8B</strong></td>
+                            <td><strong>.628</strong></td><td><strong>.252</strong></td><td><strong>.313</strong></td><td><strong>.126</strong></td><td><strong>.279</strong></td>
+                            <td><strong>.320</strong></td>
+                            <td><strong>.846</strong></td><td><strong>.613</strong></td><td><strong>.806</strong></td><td><strong>.757</strong></td><td><strong>.678</strong></td>
+                            <td><strong>.740</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="figure-grid" style="margin-top:32px;">
+                <div class="figure-container">
+                    <img src="images/task_1.png" alt="Task Examples">
+                    <div class="figure-caption"><strong>Task Examples:</strong> Sample Q&amp;A pairs from the E-VAds benchmark across all five task categories.</div>
+                </div>
+                <div class="figure-container">
+                    <img src="images/cace.png" alt="Case Study">
+                    <div class="figure-caption"><strong>Case Study:</strong> While general MLLMs fail by being overly cautious or indecisive regarding regulatory nuances, E-VAds-R1 demonstrates expert-level judgment, correctly distinguishing factual claims from prohibited superlatives.</div>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <p><span class="key-finding">KEY RESULT</span> &nbsp; <strong>E-VAds-R1 (8B)</strong> achieves a <strong>109.2% relative gain</strong> in ALL (S) score over Qwen3-VL-8B (from 0.153 to 0.320). The largest improvement is on <strong>Regulatory Compliance (RC)</strong>, reaching 0.279 under S evaluation &mdash; about <strong>16&times; higher</strong> than the base model (0.017) and surpassing GPT 5.2 (0.105) and Gemini3-Flash (0.222).</p>
+            </div>
+
+            <h3 style="font-size:1.3rem; font-weight:700; margin:40px 0 16px;">Ablation: Impact of ASR Input</h3>
+            <p style="color:var(--text-secondary); margin-bottom:16px;">
+                To assess whether ASR transcripts are necessary, we conduct an ablation study comparing vision-only vs. vision+ASR inputs.
+            </p>
+            <div class="results-table-wrapper">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th colspan="2">BP (R5)</th>
+                            <th colspan="2">CM (R5)</th>
+                            <th colspan="2">CR (R5)</th>
+                            <th colspan="2">PE (R5)</th>
+                            <th colspan="2">RC (R5)</th>
+                            <th colspan="2">ALL (R5)</th>
+                        </tr>
+                        <tr>
+                            <th></th>
+                            <th>V</th><th>V+A</th>
+                            <th>V</th><th>V+A</th>
+                            <th>V</th><th>V+A</th>
+                            <th>V</th><th>V+A</th>
+                            <th>V</th><th>V+A</th>
+                            <th>V</th><th>V+A</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Qwen3-VL-8B</td>
+                            <td>.776</td><td><strong>.828</strong></td>
+                            <td>.463</td><td><strong>.512</strong></td>
+                            <td>.607</td><td><strong>.623</strong></td>
+                            <td>.618</td><td><strong>.644</strong></td>
+                            <td>.488</td><td><strong>.511</strong></td>
+                            <td>.590</td><td><strong>.623</strong></td>
+                        </tr>
+                        <tr>
+                            <td>InternVL3-8B</td>
+                            <td>.633</td><td><strong>.703</strong></td>
+                            <td>.372</td><td><strong>.386</strong></td>
+                            <td>.488</td><td><strong>.532</strong></td>
+                            <td>.497</td><td><strong>.556</strong></td>
+                            <td>.440</td><td><strong>.460</strong></td>
+                            <td>.485</td><td><strong>.527</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Qwen3-Omni-30B</td>
+                            <td>.841</td><td><strong>.864</strong></td>
+                            <td>.577</td><td><strong>.596</strong></td>
+                            <td>.679</td><td><strong>.701</strong></td>
+                            <td>.681</td><td><strong>.692</strong></td>
+                            <td>.496</td><td><strong>.512</strong></td>
+                            <td>.655</td><td><strong>.673</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="color:var(--text-secondary); font-size:0.9rem; margin-top:8px;">
+                <strong>V</strong> = Vision only &middot; <strong>V+A</strong> = Vision + ASR transcripts. Adding ASR consistently yields substantial gains across all models, highlighting that E-VAds stresses joint audio-visual reasoning.
+            </p>
+
+            <div class="highlight-box" style="margin-top:32px;">
+                <p><strong>Human Performance:</strong> Two independent annotators evaluated 400 randomly sampled questions (watching videos only, no external ASR/OCR transcripts, strict 5-min time limit). Human performance serves as a strong upper bound, confirming that E-VAds requires more than generic vision-language alignment.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         Resources Section
+         ============================================ -->
+    <section id="resources">
+        <div class="section-container">
+            <h2 class="section-title"><i class="fas fa-link"></i> Resources</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">
+                Paper, code, dataset, and pretrained models &mdash; all openly accessible.
+            </p>
+
+            <div class="resources-grid">
+                <a href="https://arxiv.org/abs/2602.08355" target="_blank" class="resource-link">
+                    <div class="resource-icon" style="color: #e63946;"><i class="fas fa-file-pdf"></i></div>
+                    <div class="resource-info">
+                        <div class="resource-name">📄 arXiv Paper</div>
+                        <div class="resource-desc">arXiv:2602.08355 &middot; ICML 2026</div>
+                    </div>
+                    <div class="resource-arrow"><i class="fas fa-external-link-alt"></i></div>
+                </a>
+                <a href="https://github.com/TaobaoTmall-AlgorithmProducts/E-VAds_Benchmark" target="_blank" class="resource-link">
+                    <div class="resource-icon" style="color: #333;"><i class="fab fa-github"></i></div>
+                    <div class="resource-info">
+                        <div class="resource-name">💻 GitHub Repository</div>
+                        <div class="resource-desc">Full code and benchmark data</div>
+                    </div>
+                    <div class="resource-arrow"><i class="fas fa-external-link-alt"></i></div>
+                </a>
+                <a href="https://huggingface.co/datasets/TaobaoTmall-AlgorithmProducts/E-VAds_Benchmark" target="_blank" class="resource-link">
+                    <div class="resource-icon" style="color: #f59e0b;"><i class="fas fa-database"></i></div>
+                    <div class="resource-info">
+                        <div class="resource-name">🤗 Dataset (HuggingFace)</div>
+                        <div class="resource-desc">E-VAds Benchmark full dataset</div>
+                    </div>
+                    <div class="resource-arrow"><i class="fas fa-external-link-alt"></i></div>
+                </a>
+                <a href="https://huggingface.co/TaobaoTmall-AlgorithmProducts/E-VAds-R1-Qwen2.5VL" target="_blank" class="resource-link">
+                    <div class="resource-icon" style="color: #457b9d;"><i class="fas fa-robot"></i></div>
+                    <div class="resource-info">
+                        <div class="resource-name">🧠 E-VAds-R1-Qwen2.5VL</div>
+                        <div class="resource-desc">Reasoning model based on Qwen2.5VL</div>
+                    </div>
+                    <div class="resource-arrow"><i class="fas fa-external-link-alt"></i></div>
+                </a>
+                <a href="https://huggingface.co/TaobaoTmall-AlgorithmProducts/E-VAds-R1-Qwen3VL" target="_blank" class="resource-link">
+                    <div class="resource-icon" style="color: #2a9d8f;"><i class="fas fa-robot"></i></div>
+                    <div class="resource-info">
+                        <div class="resource-name">🧠 E-VAds-R1-Qwen3VL</div>
+                        <div class="resource-desc">Reasoning model based on Qwen3VL</div>
+                    </div>
+                    <div class="resource-arrow"><i class="fas fa-external-link-alt"></i></div>
+                </a>
+                <a href="https://github.com/TaobaoTmall-AlgorithmProducts/E-VAds_Benchmark/tree/main/evaluation" target="_blank" class="resource-link">
+                    <div class="resource-icon" style="color: #e76f51;"><i class="fas fa-code"></i></div>
+                    <div class="resource-info">
+                        <div class="resource-name">⚡ Evaluation Code</div>
+                        <div class="resource-desc">Evaluation scripts in evaluation/</div>
+                    </div>
+                    <div class="resource-arrow"><i class="fas fa-external-link-alt"></i></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         Footer
+         ============================================ -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-links">
+                <a href="https://arxiv.org/abs/2602.08355" target="_blank"><i class="fas fa-file-pdf"></i> Paper</a>
+                <a href="https://github.com/TaobaoTmall-AlgorithmProducts/E-VAds_Benchmark" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                <a href="https://huggingface.co/datasets/TaobaoTmall-AlgorithmProducts/E-VAds_Benchmark" target="_blank"><i class="fas fa-database"></i> Dataset</a>
+                <a href="https://huggingface.co/TaobaoTmall-AlgorithmProducts/E-VAds-R1-Qwen3VL" target="_blank"><i class="fas fa-robot"></i> Model</a>
+            </div>
+            <div class="footer-copy">
+                <p>&copy; 2026 E-VAds Benchmark &middot; ICML 2026 &middot; Taobao &amp; Tmall Algorithm Products, Alibaba Group</p>
+                <p style="margin-top: 4px; opacity: 0.6;">Built with ❤️ by the E-VAds Team</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
